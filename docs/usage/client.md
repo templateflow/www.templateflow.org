@@ -95,7 +95,7 @@ As [Chris noted in this fundamental thread](https://github.com/poldracklab/smrip
 
 It is possible to integrate custom templates into TemplateFlow in two steps:
 
-1. Organize your [template accordingly](archive.md#naming-conventions).
+1. Organize your [template accordingly](../contributing/naming.md).
 2. Copy the custom template tree into the `$TEMPLATEFLOW_HOME` directory.
 
 Please make sure you include all the necessary files and resolutions that then will be utilized by downstream software.
