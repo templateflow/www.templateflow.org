@@ -53,7 +53,9 @@ jobs:
           --out docs/assets
     - name: Build
       env:
+        # Silence the MkDocs 2.0 / Material end-of-life banners in the logs
         NO_MKDOCS_2_WARNING: 1
+        DISABLE_MKDOCS_2_WARNING: 'true'
       run: mkdocs build --strict
 
     - name: Keep the built site (pull requests)
