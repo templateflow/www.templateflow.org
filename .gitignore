@@ -128,3 +128,11 @@ dmypy.json
 # Pyre type checker
 .pyre/
 .DS_Store
+
+# Generated at build time by templateflow-gallery
+gallery-data/
+.cache/
+templateflow-skel.zip
+docs/assets/templateflow_fig-templates.png
+docs/assets/templateflow_fig-templates.svg
+site/

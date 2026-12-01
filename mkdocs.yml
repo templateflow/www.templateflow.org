@@ -12,7 +12,7 @@ copyright: Copyright &copy; 2020 - The NiPreps developers
 
 nav:
     - Home: index.md
-    - Browser: browse.md
+    - Templates: templates/index.md
     - Usage:
       - TemplateFlow Archive: usage/archive.md
       - Python Client: usage/client.md
@@ -23,9 +23,38 @@ nav:
       - Submitting a new template: contributing/submission.md
 theme:
   name: material
-  custom_dir: custom_theme
   features:
     - tabs
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Follow the system preference
+
+plugins:
+  - search
+  # Gallery and template profile pages, generated from gallery-data/
+  # (built by .github/workflows/build_deploy.yml with templateflow-gallery)
+  - tfgallery:
+      data_dir: gallery-data
+      title: Templates
+      intro: >-
+        Every template in the TemplateFlow Archive, with its metadata, publications and
+        license. Open a template to explore its images, atlases and surfaces in the viewer.
+      figure: assets/templateflow_fig-templates
+  - redirects:
+      redirect_maps:
+        browse.md: templates/index.md
 
 markdown_extensions:
   - admonition
@@ -34,8 +63,8 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 extra_css:
   - custom.css
