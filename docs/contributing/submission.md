@@ -19,7 +19,7 @@ TemplateFlow follows a BIDS-like structure, please make sure your tree is format
 
 !!! info "Examples"
 
-    Please check the formatting of existing templates in the [Archive browser](../browse.md)
+    Please check the formatting of existing templates in the [template gallery](../templates/index.md)
 
 ## Step 2: Install the *TemplateFlow Manager*
 
