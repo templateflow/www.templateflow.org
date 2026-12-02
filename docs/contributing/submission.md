@@ -11,7 +11,7 @@
 
 | ![Manager](../assets/templateflow_fig-manager.png) |
 |:--:| 
-| To contribute a new template to _TemplateFlow_, members of the community first organise template resources to conform to the BIDS-like _TemplateFlow_ structure. Next, the _TemplateFlow Manager_ tool (`tfmgr`) synchronises the resources to OSF cloud storage and opens a new pull request proposing the addition of the new template. A subsequent peer-review process ensures that all data are conformant with the _TemplateFlow_ standard. Finally, _TemplateFlow_ curators conclude the peer-review process with the merge of the pull request, thereby adding the template into the _TemplateFlow Archive_. |
+| To contribute a new template to _TemplateFlow_, members of the community first organise template resources to conform to the BIDS-like _TemplateFlow_ structure. Next, the _TemplateFlow Manager_ tool (`tfmgr`) uploads the data to [GIN](https://gin.g-node.org) (the G-Node Infrastructure), publishes the template's DataLad dataset on GitHub, and opens a new pull request proposing the addition of the new template. A subsequent peer-review process ensures that all data are conformant with the _TemplateFlow_ standard. Finally, _TemplateFlow_ curators conclude the peer-review process with the merge of the pull request, thereby adding the template into the _TemplateFlow Archive_. |
 
 ## Step 1: Organize your template tree
 
@@ -38,8 +38,11 @@ TF Archive manager 20.0.0
 
 ## Step 3: Prepare your credentials for authentication
 
-**On OSF.io**: First, generate a personal authentication token (PAT) to authenticate your username and be able to upload data to OSF.
-Good guidelines [on how to create your PAT on OSF are given here](https://mjaquiery.github.io/jspsych-born-open-data/osf-pat/index.html).
+**On GIN**: The data of your template are stored on [GIN](https://gin.g-node.org), a free research data platform, from which TemplateFlow's reviewers and tools retrieve them.
+
+1. [Create a GIN account](https://gin.g-node.org/user/sign_up), if you do not have one.
+2. Add your SSH public key in [*Settings > SSH Keys*](https://gin.g-node.org/user/settings/ssh): `tfmgr` uploads the data over SSH.
+3. Create an access token in [*Settings > Applications*](https://gin.g-node.org/user/settings/applications): `tfmgr` uses it to create the repository holding your template.
 
 **On GitHub**: Then, you also want to generate a PAT to authenticate against GitHub.
 If you are unsure of how to properly create one, please follow the [official guidelines](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens), in particular, it is likely easier to avoid permissions problems if you take the [classic tokens route](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic).
@@ -54,7 +57,7 @@ The permissions summary before finally creating the PAT should look as follows:
 **At this point, you can set up your credentials**
 
 ```Shell
-$ export OSF_TOKEN='<copy and paste your OSF PAT here>'
+$ export GIN_TOKEN='<copy and paste your GIN access token here>'
 $ export GITHUB_USER='<your GitHub handle>'  # For instance, 'oesteban'
 $ export GITHUB_TOKEN='<copy and paste your GitHub PAT here>'
 ```
@@ -70,7 +73,27 @@ $ tfmgr add tpl-Name'
 
 Once `tfmgr add` has concluded successfully, you'll be provided with a URL that points to a newly created PR against the templateflow superdataset.
 That means your PR will now be listed at the [`templateflow/templateflow` repo](https://github.com/templateflow/templateflow/pulls).
+Shortly after, a preview of your template (its images, atlases, metadata and license, in the same pages as the [template gallery](../templates/index.md)) appears among the [templates under review](https://www.templateflow.org/intake-previews/), and is linked from your pull request together with any file that could not be retrieved.
 Now, the [*TemplateFlow* maintainers](https://github.com/orgs/templateflow/teams/maintainers) will carry out *editorial management* of your proposed template and have it peer-reviewed before it is finally *merged* into *TemplateFlow*.
+
+## Moving a submission from OSF to GIN
+
+Until 2026, `tfmgr` stored the data of new templates on OSF, which no longer accepts uploads: TemplateFlow now reads submissions from GIN only.
+If your submission's data are on OSF, please move them to GIN with [DataLad](https://www.datalad.org) (with a GIN account, SSH key and access token as in [Step 3](#step-3-prepare-your-credentials-for-authentication)):
+
+```Shell
+$ pip install datalad-osf  # only needed to retrieve the data from OSF
+$ datalad clone https://github.com/<your GitHub handle>/tpl-<ID>
+$ cd tpl-<ID>
+$ datalad get .  # retrieve the data
+$ datalad create-sibling-gin tpl-<ID> -s gin --access-protocol https-ssh
+$ datalad push --to gin  # upload the data to GIN
+$ datalad siblings configure -s gin --as-common-datasrc gin-src
+$ datalad push --to gin
+$ datalad push --to origin  # record GIN in the dataset on GitHub
+```
+
+The preview linked from your pull request is updated once the data are found on GIN.
 
 <!-- The screencast is outdated
 ## Wrapping up
