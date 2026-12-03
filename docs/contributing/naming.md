@@ -40,4 +40,6 @@ NIfTI image containing the discrete segmentation of `MyAtlas` into
 200 regions (`scale-200`). The template identifier is `Test`.
 The `res` value is an integer index: the resolution information will be
 found in the `template_description.json` file under the entry `res` → `1`.
+Index values (`res`, `cohort`, `scale`) are written without zero padding: `res-1`, not `res-01`.
+Templates that still use `res-01` are renamed in TemplateFlow 2.0; the Python client selects either name with `resolution=1`.
 Entities follow the order of the BIDS specification (`atlas` and `scale` come before `res`, and `desc` comes last).
