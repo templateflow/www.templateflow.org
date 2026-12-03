@@ -33,7 +33,7 @@ Once the manager is installed, you should be able to print out its version:
 
 ```Shell
 $ tfmgr --version
-TF Archive manager 20.0.0
+TF Archive manager <version>
 ```
 
 ## Step 3: Prepare your credentials for authentication
@@ -66,7 +66,7 @@ $ export GITHUB_TOKEN='<copy and paste your GitHub PAT here>'
 
 ```Shell
 # Assuming the template is at the current directory, under tpl-Name/
-$ tfmgr add tpl-Name'
+$ tfmgr add tpl-Name
 ```
 
 ## Finished: The peer-review process is now initiated
