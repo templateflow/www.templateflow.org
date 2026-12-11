@@ -16,6 +16,7 @@ nav:
     - Usage:
       - TemplateFlow Archive: usage/archive.md
       - Python Client: usage/client.md
+      - Earlier Versions: usage/versions.md
       - Cite TemplateFlow: usage/citing.md
     - Contributing:
       - Guidelines: contributing/guidelines.md
