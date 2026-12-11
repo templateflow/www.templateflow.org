@@ -8,7 +8,7 @@ repo_name: templateflow/templateflow
 repo_url: https://github.com/templateflow/templateflow
 
 # Copyright
-copyright: Copyright &copy; 2020 - The NiPreps developers
+copyright: Copyright &copy; 2026 - The NiPreps developers
 
 nav:
     - Home: index.md
