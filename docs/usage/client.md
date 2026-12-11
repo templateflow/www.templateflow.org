@@ -100,6 +100,12 @@ It is possible to integrate custom templates into TemplateFlow in two steps:
 
 Please make sure you include all the necessary files and resolutions that then will be utilized by downstream software.
 
+### How do I get an earlier version of a file?
+
+The client always downloads the current version of a file.
+Earlier versions remain on S3 and in the template's DataLad dataset:
+see [Earlier versions](versions.md).
+
 ### Why am I getting zero-sized NIfTI files?
 
 (From: [templateflow/tpl-MNI152NLin2009cAsym#7][faq_zerosize_1])

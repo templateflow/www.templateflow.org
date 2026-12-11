@@ -29,6 +29,8 @@ $ cd templateflow
 $ datalad get -r tpl-MNI152NLin2009cAsym
 ```
 
+To retrieve an earlier version of a file, see [Earlier versions](versions.md).
+
 ## Acceptable data types
 
 The _TemplateFlow Archive_ contains template resources.
