@@ -25,7 +25,7 @@ nav:
 theme:
   name: material
   features:
-    - tabs
+    - navigation.tabs
   palette:
     - media: "(prefers-color-scheme)"
       toggle:
@@ -53,9 +53,15 @@ plugins:
         Every template in the TemplateFlow Archive, with its metadata, publications and
         license. Open a template to explore its images, atlases and surfaces in the viewer.
       figure: assets/templateflow_fig-templates
+      client_release: prerelease  # 'final' once the python client 26.0 is released
   - redirects:
       redirect_maps:
         browse.md: templates/index.md
+        # Addresses of earlier layouts of the site
+        archive.md: usage/archive.md
+        client.md: usage/client.md
+        usage/browse.md: templates/index.md
+        contributing/index.md: contributing/guidelines.md
 
 markdown_extensions:
   - admonition
