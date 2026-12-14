@@ -20,15 +20,29 @@ jobs:
     - uses: actions/checkout@v6
     - uses: astral-sh/setup-uv@v7
       with:
-        python-version: '3.12'
+        python-version: '3.13'
         activate-environment: true
     - name: Install dependencies
       run: uv pip install -r requirements.txt
 
-    - name: Fetch the TemplateFlow skeleton
+    - name: Fetch the TemplateFlow skeletons
+      # v2: the Archive as the python client 26.0 reads it; legacy: the names of clients 25.x
       run: |
-        curl -fsSL --retry 3 -o templateflow-skel.zip \
-          https://raw.githubusercontent.com/templateflow/python-client/master/templateflow/conf/templateflow-skel.zip
+        for name in templateflow-skel-v2.zip templateflow-skel.zip; do
+          curl -fsSL --retry 3 -o "$name" \
+            "https://raw.githubusercontent.com/templateflow/python-client/master/templateflow/conf/$name"
+        done
+    - name: Check out the root of the Archive
+      # Shared atlas pages, license texts and dataset_description.json, at the commit of the
+      # archive state; no submodules (the templates come from the skeletons)
+      run: |
+        REF=master
+        if [[ -f docs/assets/archive-state.json ]]; then
+          REF=$(python -c 'import json; print(json.load(open("docs/assets/archive-state.json"))["superdataset"]["commit"])')
+        fi
+        git init -q archive-root
+        git -C archive-root fetch -q --depth 1 https://github.com/templateflow/templateflow "$REF"
+        git -C archive-root checkout -q FETCH_HEAD
     - name: Restore thumbnails and resolved citations
       uses: actions/cache@v5
       with:
@@ -43,7 +57,8 @@ jobs:
         if [[ -f docs/assets/archive-state.json ]]; then
           STATE=(--archive-state docs/assets/archive-state.json)
         fi
-        tfgallery -v index --skeleton templateflow-skel.zip "${STATE[@]}" \
+        tfgallery -v index --skeleton templateflow-skel-v2.zip \
+          --legacy-skeleton templateflow-skel.zip --archive-root archive-root "${STATE[@]}" \
           --citations .cache/citations.json --out gallery-data
     - name: Render thumbnails (only templates whose source image changed)
       run: tfgallery thumbs --index gallery-data/templates.json --out gallery-data/thumbs
@@ -77,7 +92,10 @@ jobs:
       run: |
         git config --global user.email "nipreps@gmail.com"
         git config --global user.name "templateflow-bot"
-        cp -r site/* gh-pages/
+        # Replace the published tree, so that pages the site no longer builds go away (their
+        # addresses redirect, see mkdocs.yml); the domain and the repository's files stay
+        rsync -a --delete --exclude .git --exclude CNAME --exclude .nojekyll \
+          --exclude README.md --exclude LICENSE site/ gh-pages/
         # Serve files as they are: Jekyll (GitHub Pages' legacy build) drops folders
         # starting with '_', such as the gallery's templates/_data/
         touch gh-pages/.nojekyll

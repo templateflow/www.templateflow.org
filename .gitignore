@@ -133,6 +133,8 @@ dmypy.json
 gallery-data/
 .cache/
 templateflow-skel.zip
+templateflow-skel-v2.zip
+archive-root/
 docs/assets/templateflow_fig-templates.png
 docs/assets/templateflow_fig-templates.svg
 site/
