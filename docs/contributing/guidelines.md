@@ -29,9 +29,9 @@ We're excited you're here and want to contribute.
 
 ## Joining the conversation
 
-*TemplateFlow* is maintained by a growing group of enthusiastic developers&mdash;
+*TemplateFlow* is maintained by a growing group of enthusiastic developers,
 and we're excited to have you join!
-Most of our discussions will take place on open [issues][link_issues].
+Most of our discussions take place on open [issues][link_issues].
 
 We also encourage users to report any difficulties they encounter on [NeuroStars][link_neurostars],
 a community platform for discussing neuroimaging.
@@ -41,46 +41,40 @@ We actively monitor both spaces and look forward to hearing from you in either v
 ## Before you start
 
 ### Are you allowed to share the template?
-Templates have a license to specify the terms under which they can be shared.
-TemplateFlow can only include templates that allow for redistribution.
-It is okay if the template requires attribution, but you need to make sure to
-add the attribution information into the `template_description.json` file.
+
+Templates have a license that sets the terms under which they can be shared.
+TemplateFlow can only include templates whose license allows redistribution.
+It is okay if the license requires attribution: the template's metadata and its
+`LICENSE` carry the attribution its authors ask for.
+TemplateFlow does not redistribute image data under software licenses (GPL, LGPL, AGPL).
+See [Licenses](../reference/licenses.md).
 
 ### What type of contribution are you making?
-There are three different types of contributions you can make to TemplateFlow.
 
-**A new template space**
-:   This contribution involves adding a new space that does not
-    currently exist. Let us say you have made a new pediatric space that
-    you transform your images to; this would be a new template space.
-    All the different MNI templates are each considered their own
-    template space. Currently this requires writing permissions to the
-    TemplateFlow repo. For now, if you do not have access open up an
-    issue in the templateflow repo to say which template spaces should
-    be added.
+**A new template**
+:   A template that is not in the Archive yet, with its atlases and metadata.
+    The *TemplateFlow Manager* (`tfmgr add`) checks it, uploads it and proposes it
+    in a pull request: see [Submitting a new template](submission.md).
 
-**NIfTI images within an existing template space**
-:   This contribution involves adding to a template space that currently
-    exists. An example of this would be adding a NIfTI file that is an
-    atlas. You need to know which template space your atlas is in (Note:
-    there are multiple MNI spaces).
+**A change to an existing template**
+:   A fix, a new atlas or resolution, better metadata or documentation for a template
+    of the Archive: see [Updating a template](updating.md).
 
-**Meta information**
-:   This contribution involves additional information about existing
-    templates. These will generally be in `.json` or `.tsv` files. There
-    are also transform files which help translate between templates.
+**The tools**
+:   A new feature, a bug fix or better documentation for the
+    [Python client](https://github.com/templateflow/python-client),
+    the [TemplateFlow Manager](https://github.com/templateflow/python-manager),
+    the [gallery](https://github.com/templateflow/gallery) or
+    [this website](https://github.com/templateflow/www.templateflow.org):
+    open an issue or a pull request on its repository.
 
-**Python client**
-:   You are implementing a new feature or fixing a bug of the Python client.
-    Or you are improving its documentation. Please refer to the
-    [Python client](../usage/client.md) area.
+## Template style guide
 
-There are tutorials for each of these different types of contributions.
-
-## Template Style Guide
-
-Please check [the documentation](../usage/archive.md) about how templates are structure
-and appropriate names for their files.
+The [Reference](../reference/naming.md) pages describe how templates are organized:
+[Naming](../reference/naming.md), [Metadata](../reference/metadata.md),
+[Atlases](../reference/atlases.md) and [Licenses](../reference/licenses.md).
+`tfmgr validate` checks them, and [Validation rules](validation.md) explains each of
+its reports.
 
 ## Recognizing contributions
 
@@ -93,7 +87,7 @@ You're awesome. :wave::smiley:
 
 <br>
 
-*&mdash; Based on contributing guidelines from the [STEMMRoleModels][link_stemmrolemodels] project.*
+*Based on contributing guidelines from the [STEMMRoleModels][link_stemmrolemodels] project.*
 
 [^1]: The imposter syndrome disclaimer was originally written by
     [Adrienne Lowe](https://github.com/adriennefriend) for a
@@ -102,5 +96,5 @@ You're awesome. :wave::smiley:
     [MetPy project](https://github.com/Unidata/MetPy).
 
 [link_stemmrolemodels]: https://github.com/KirstieJane/STEMMRoleModels
-[link_neurostars]: https://neurostars.org/tags/fmriprep
+[link_neurostars]: https://neurostars.org/tag/templateflow
 [link_issues]: https://github.com/templateflow/templateflow/issues

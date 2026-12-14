@@ -14,15 +14,23 @@ nav:
     - Home: index.md
     - Templates: templates/index.md
     - Usage:
+      - TemplateFlow 2.0: usage/templateflow-2.md
       - TemplateFlow Archive: usage/archive.md
       - Python Client: usage/client.md
       - Earlier Versions: usage/versions.md
       - Cite TemplateFlow: usage/citing.md
+    - Reference:
+      - Naming: reference/naming.md
+      - Metadata: reference/metadata.md
+      - Atlases: reference/atlases.md
+      - Licenses: reference/licenses.md
+      - Archive root: reference/archive.md
     - Contributing:
       - Guidelines: contributing/guidelines.md
-      - Naming Conventions: contributing/naming.md
       - Submitting a new template: contributing/submission.md
+      - Updating a template: contributing/updating.md
       - Validation rules: contributing/validation.md
+      - Intake previews: contributing/previews.md
 theme:
   name: material
   features:
@@ -63,6 +71,7 @@ plugins:
         client.md: usage/client.md
         usage/browse.md: templates/index.md
         contributing/index.md: contributing/guidelines.md
+        contributing/naming.md: reference/naming.md
         # tfmanager 26.0.0rc15 and older link the rules here
         docs/contributing/validation.md: contributing/validation.md
 
