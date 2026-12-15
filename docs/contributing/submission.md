@@ -31,7 +31,7 @@ The manager needs Python 3.13 or newer, [DataLad](https://www.datalad.org) (with
 It is installed from its repository:
 
 ```Shell
-pip install "tfmanager[add] @ git+https://github.com/templateflow/python-manager@26.0.0rc16"
+pip install "tfmanager[add] @ git+https://github.com/templateflow/python-manager@26.0.0"
 ```
 
 Once the manager is installed, you should be able to print out its version:

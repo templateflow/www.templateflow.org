@@ -7,7 +7,7 @@ This page is an overview; the [client's documentation][docs] describes every fun
 The client 26.0 needs Python 3.13 or newer:
 
 ```bash
-$ python -m pip install --pre templateflow
+$ python -m pip install templateflow
 ```
 
 A new home folder starts with the file names the Archive had when the client was released.
@@ -77,7 +77,8 @@ The client 26.0 reads the names of TemplateFlow 2.0:
 
 - **New home folders** list the current names.
   **Folders created by earlier clients** keep the old names until you migrate them, once: `templateflow update --migrate`.
-- **Old names keep working**: a query that finds files by names TemplateFlow no longer uses returns the renamed files, with a `TemplateFlowAliasWarning` (a `FutureWarning`) that gives the query to use instead.
+- **Old names keep working**: a query that matches no current name finds files by the names TemplateFlow no longer uses, with a `TemplateFlowAliasWarning` (a `FutureWarning`) that gives the query to use instead.
+  A query that matches current names returns only those files; when old names of other files match it too, the warning lists them with the query that finds each one now.
   Old names stop working in templateflow 27.0.
 - **New entities**: `inversion` (`inv-`) and `stat` (`stat-`); `label` accepts `+`, and `scale` accepts letters.
 - **New `get_atlas_metadata()`**.
