@@ -1,5 +1,5 @@
 mkdocs>=1.6,<2
 mkdocs-material
 mkdocs-redirects
-templateflow-gallery[render] @ git+https://github.com/templateflow/gallery@v0.6.0
+templateflow-gallery[render] @ git+https://github.com/templateflow/gallery@v0.6.1
 tfmanager @ git+https://github.com/templateflow/python-manager@26.0.0rc17
