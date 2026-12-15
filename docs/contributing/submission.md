@@ -94,7 +94,7 @@ Each step is recorded, so a run that fails resumes where it stopped (`--restart`
 
 Once `tfmgr add` has concluded successfully, you'll be provided with a URL that points to a newly created PR against the templateflow superdataset.
 That means your PR will now be listed at the [`templateflow/templateflow` repo](https://github.com/templateflow/templateflow/pulls).
-Shortly after, a preview of your template (its images, atlases, metadata and license, in the same pages as the [template gallery](../templates/index.md)) appears among the [templates under review](https://www.templateflow.org/intake-previews/), with what the validator reports (see [Intake previews](previews.md)).
+Within a day or two, a preview of your template (its images, atlases, metadata and license, in the same pages as the [template gallery](../templates/index.md)) appears among the [templates under review](https://www.templateflow.org/intake-previews/), with what the validator reports (see [Intake previews](previews.md)).
 Now, the [*TemplateFlow* maintainers](https://github.com/orgs/templateflow/teams/maintainers) will carry out *editorial management* of your proposed template and have it peer-reviewed before it is finally *merged* into *TemplateFlow*.
 
 ## Moving a submission from OSF to GIN
@@ -114,7 +114,7 @@ $ datalad push --to gin
 $ datalad push --to origin  # record GIN in the dataset on GitHub
 ```
 
-The preview of your template is updated once the data are found on GIN.
+The preview of your template is updated at the next daily build after the data are found on GIN.
 
 <!-- The screencast is outdated
 ## Wrapping up

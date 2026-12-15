@@ -9,4 +9,5 @@ For each open proposal (a pull request on [templateflow/templateflow](https://gi
 3. builds the pages with the [TemplateFlow gallery](https://github.com/templateflow/gallery).
 
 Submissions are untrusted: nothing from them runs, and a maintainer approves each upload of their files to the previews' own storage, apart from the Archive.
-The workflow runs when a proposal changes, and once a day.
+The workflow runs once a day, so a new or updated proposal goes online at the next daily run whose upload a maintainer approves: expect a day or two.
+A template's preview is at `https://www.templateflow.org/intake-previews/templates/<label>/`.
