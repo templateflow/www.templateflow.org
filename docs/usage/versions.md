@@ -66,12 +66,16 @@ DataLad downloads it from _TemplateFlow_'s copy of the template on G-Node GIN
         $ git show 39469db:tpl-MNI152NLin2009cSym_res-1_T1w.nii.gz
         .git/annex/objects/61/gW/MD5E-s4589929--c5cc2a133f89810e5e9aac4213b667c0.nii.gz/MD5E-s4589929--c5cc2a133f89810e5e9aac4213b667c0.nii.gz
 
-## Renamed files
+## Renamed and removed files
 
-_TemplateFlow_ 2.0 renamed many files.
+_TemplateFlow_ 2.0 renamed many files, and removed a few.
 Versions from before a rename are stored under the old name, on S3 and in the dataset's
 history.
-The Archive's [`renames.tsv`][renames] gives the old name of every renamed file.
+The Archive's [`renames.tsv`][renames] gives the old name of every renamed file (see
+[Archive root](../reference/archive.md#renamestsv)).
+A row whose new path is `n/a` marks a name the Archive no longer lists (a file removed, or
+renamed and changed): S3 keeps serving its last version under that name.
+A row whose new path is `purge` marks a file removed from S3 too.
 
 [datalad]: https://datalad.org "DataLad"
 [awscli]: https://aws.amazon.com/cli/ "AWS Command Line Interface"
