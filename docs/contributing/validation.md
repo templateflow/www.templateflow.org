@@ -9,7 +9,7 @@ Every problem the validator reports has a code, such as `TF504`, and its reports
 tfmanager needs Python 3.13 or newer, and is installed from its repository:
 
 ```shell
-pip install "tfmanager[content] @ git+https://github.com/templateflow/python-manager@26.0.0rc16"
+pip install "tfmanager[content] @ git+https://github.com/templateflow/python-manager@26.0.0"
 ```
 
 Then:

@@ -62,7 +62,7 @@ plugins:
         Every template in the TemplateFlow Archive, with its metadata, publications and
         license. Open a template to explore its images, atlases and surfaces in the viewer.
       figure: assets/templateflow_fig-templates
-      client_release: prerelease  # 'final' once the python client 26.0 is released
+      client_release: final
   - redirects:
       redirect_maps:
         browse.md: templates/index.md

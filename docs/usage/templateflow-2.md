@@ -66,7 +66,8 @@ On S3, old names are kept.
 | File names it lists | the old names | the current names (in new home folders) |
 | Queries with old names (`desc='CSF'` for a file now named `label-CSF`) | work | work, with a warning that gives the new query |
 | Queries with new names | do not find renamed files | work |
-| Files removed from the Archive (`n/a`) | still served | still served, with a warning |
+| Queries that also match old names of other files (`resolution=2, suffix='T1w'` in MNI152Lin, whose SPM12 T1w was `res-02` and is `res-3` now) | find both files | find the current file only, with a warning that names the other and the query for it |
+| Files removed from the Archive (`n/a`) | still served | still served to queries that match no current name, with a warning |
 | Files new in 2.0 (atlases and cohorts tables, atlas descriptions, `docs/`) | not listed | listed |
 
 Files that keep their name, such as `README.md`, `template_description.json` or a lookup table, change for every client.
