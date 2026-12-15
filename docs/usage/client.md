@@ -10,6 +10,13 @@ The client 26.0 needs Python 3.13 or newer:
 $ python -m pip install --pre templateflow
 ```
 
+A new home folder starts with the file names the Archive had when the client was released.
+`templateflow update` brings in the names of templates that changed since:
+
+```bash
+$ templateflow update
+```
+
 On Python 3.9 to 3.12, pip installs templateflow 25.x, which keeps working with the names that files had before TemplateFlow 2.0 (see [TemplateFlow 2.0](templateflow-2.md)).
 
 ## Getting files
